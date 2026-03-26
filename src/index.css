@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+@theme {
+  --color-background: #e9ecef;
+  --color-surface: #ced4da;
+  --color-surface-secondary: #f8f9fa;
+  --color-text: #212529;
+  --color-text-muted: #6c757d;
+  --color-accent: var(--color-violet-400)
+}
+
+body {
+  @apply bg-background text-text;
+}
+
+button {
+  @apply cursor-pointer;
+}
