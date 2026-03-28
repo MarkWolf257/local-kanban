@@ -133,6 +133,21 @@ export function AppProvider(props: AppProviderProps) {
     });
   }
 
+  function clearAllTasks() {
+    if (!confirm("Are you sure you want to delete all tasks? Columns will be kept.")) return;
+    batch(() => {
+      setState("tasks", {});
+      setState(
+        "columns",
+        produce((columns) => {
+          for (const columnId in columns) {
+            columns[columnId].taskIds = [];
+          }
+        }),
+      );
+    });
+  }
+
   function deleteTask(taskId: string) {
     batch(() => {
       setState("tasks", { [taskId]: undefined });
@@ -225,6 +240,7 @@ export function AppProvider(props: AppProviderProps) {
         updateTaskDescription,
         deleteColumn,
         deleteTask,
+        clearAllTasks,
         moveColumn,
         moveTask,
         transferTask,
