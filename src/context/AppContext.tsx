@@ -24,6 +24,7 @@ export interface AppActions {
   ) => void;
   deleteColumn: (columnId: string) => void;
   deleteTask: (taskId: string) => void;
+  clearAllTasks: () => void;
   moveColumn: (srcColumnId: string, destColumnId: string) => void;
   moveTask: (srcTaskId: string, destTaskId: string) => void;
   transferTask: (srcTaskId: string, destColumnId: string) => void;

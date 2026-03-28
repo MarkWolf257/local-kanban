@@ -2,7 +2,7 @@ import { Column } from "@/components/ui/Column.tsx";
 import { DeleteZone } from "@/components/ui/DeleteZone.tsx";
 import { useAppContext } from "@/context/AppContext.tsx";
 import { exportLocalAppState } from "@/context/AppProvider.tsx";
-import { FaSolidDownload, FaSolidPlus, FaSolidUpload } from "solid-icons/fa";
+import { FaSolidDownload, FaSolidPlus, FaSolidTrashCan, FaSolidUpload } from "solid-icons/fa";
 import { MdRoundView_kanban } from "solid-icons/md";
 import { For } from "solid-js";
 import "./App.css";
@@ -35,6 +35,12 @@ function App() {
             onClick={() => exportLocalAppState()}
           >
             <FaSolidDownload size={20} /> Export
+          </button>
+          <button
+            class="flex items-center gap-2 text-lg font-bold text-red-400 hover:text-red-300"
+            onClick={() => state.clearAllTasks()}
+          >
+            <FaSolidTrashCan size={20} /> Clear Tasks
           </button>
         </div>
       </header>
